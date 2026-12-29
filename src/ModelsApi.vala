@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 public errordomain ApiError {
@@ -17,8 +17,8 @@ public class Drift.ModelsApi : Object {
     private string socket_path;
 
     public ModelsApi () {
-        socket_path = Environment.get_variable ("OCULUS_MODELS_SOCKET")
-            ?? Path.build_filename (Environment.get_user_runtime_dir (), "oculus-models", "api.sock");
+        socket_path = Environment.get_variable ("ORBYLIS_MODELS_SOCKET")
+            ?? Path.build_filename (Environment.get_user_runtime_dir (), "orbylis-models", "api.sock");
         session = (Soup.Session) Object.new (typeof (Soup.Session),
             "remote-connectable", new UnixSocketAddress (socket_path),
             "timeout", 0u, "idle-timeout", 0u, null);
@@ -38,7 +38,7 @@ public class Drift.ModelsApi : Object {
         var gen = new Json.Generator ();
         gen.root = b.get_root ();
 
-        var msg = new Soup.Message ("POST", "http://localhost/oculus/v1/music/generate");
+        var msg = new Soup.Message ("POST", "http://localhost/orbylis/v1/music/generate");
         msg.set_request_body_from_bytes ("application/json", new Bytes (gen.to_data (null).data));
         Bytes reply;
         try {

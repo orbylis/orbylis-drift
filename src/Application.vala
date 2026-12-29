@@ -1,10 +1,10 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 public class Drift.Application : Gtk.Application {
-    public const string ID = "com.oculusdesktop.Drift";
+    public const string ID = "org.orbylis.Drift";
 
     private MainWindow? window = null;
     private Radio? radio = null;

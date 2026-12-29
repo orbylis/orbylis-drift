@@ -38,15 +38,15 @@ class FakeService : Object {
     public void listen (string dir) throws Error {
         socket = Path.build_filename (dir, "api.sock");
         server.add_handler (null, (s, message, path) => {
-            if (path == "/oculus/v1/status") {
+            if (path == "/orbylis/v1/status") {
                 answer (message, "{\"enabled\": %s}".printf (ai_enabled.to_string ()));
-            } else if (path == "/oculus/v1/installs") {
+            } else if (path == "/orbylis/v1/installs") {
                 answer (message, install_state == "" ? "{\"installs\": []}"
                     : "{\"installs\": [{\"id\": \"%s\", \"state\": \"%s\", \"done\": 1, \"total\": 4}]}"
                       .printf (Drift.Installer.MODEL_ID, install_state));
             } else if (path == "/v1/models") {
                 answer (message, installed ? "{\"data\": [{\"id\": \"%s\"}]}".printf (Drift.Installer.MODEL_ID) : "{\"data\": []}");
-            } else if (path == "/oculus/v1/music/generate") {
+            } else if (path == "/orbylis/v1/music/generate") {
                 var body = message.get_request_body ().flatten ();
                 last_request = ((string) body.get_data ()).substring (0, (long) body.get_size ());
                 made++;
@@ -98,7 +98,7 @@ class FakeService : Object {
     }
 }
 
-[DBus (name = "com.oculusdesktop.Models1")]
+[DBus (name = "org.orbylis.Models1")]
 class FakeModels : Object {
     public string get_catalog () throws Error {
         return "{\"models\": [{\"id\": \"other\", \"download_bytes\": 1}, {\"id\": \"%s\", \"download_bytes\": 4200000000}]}"
@@ -322,7 +322,7 @@ Gtk.Button labelled (Gtk.Widget root, string label) {
 Variant mpris (string method, string interface_name = "org.mpris.MediaPlayer2.Player", Variant? arguments = null) {
     Variant? reply = null;
     var bus = app.get_dbus_connection ();
-    bus.call.begin ("org.mpris.MediaPlayer2.com.oculusdesktop.Drift", "/org/mpris/MediaPlayer2", interface_name, method,
+    bus.call.begin ("org.mpris.MediaPlayer2.org.orbylis.Drift", "/org/mpris/MediaPlayer2", interface_name, method,
                     arguments, null, DBusCallFlags.NONE, -1, null, (obj, res) => {
         try {
             reply = bus.call.end (res);
@@ -539,7 +539,7 @@ public int main (string[] args) {
     Environment.set_variable ("DRIFT_ON_BATTERY", "0", true);
     Environment.set_variable ("GDK_DEBUG", "no-portals", true);
     Environment.set_variable ("ADW_DISABLE_PORTAL", "1", true);
-    Environment.set_variable ("OCULUS_MODELS_SOCKET", home + "/api.sock", true);
+    Environment.set_variable ("ORBYLIS_MODELS_SOCKET", home + "/api.sock", true);
     if (Environment.find_program_in_path ("dbus-daemon") == null) {
         return 77;
     }
@@ -573,9 +573,9 @@ public int main (string[] args) {
     try {
         service.listen (home);
         var bus = Bus.get_sync (BusType.SESSION);
-        bus.register_object ("/com/oculusdesktop/Models1", new FakeModels ());
+        bus.register_object ("/org/orbylis/Models1", new FakeModels ());
         bus.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
-                       new Variant ("(su)", "com.oculusdesktop.Models1", 0), null, DBusCallFlags.NONE, -1);
+                       new Variant ("(su)", "org.orbylis.Models1", 0), null, DBusCallFlags.NONE, -1);
         app = new Drift.Application ();
         app.register ();
     } catch (Error e) {

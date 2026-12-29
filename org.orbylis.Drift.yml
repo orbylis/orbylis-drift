@@ -1,8 +1,8 @@
-app-id: com.oculusdesktop.Drift
-runtime: com.oculusdesktop.Platform
+app-id: org.orbylis.Drift
+runtime: org.orbylis.Platform
 runtime-version: '27.0'
-sdk: com.oculusdesktop.Sdk
-command: com.oculusdesktop.Drift
+sdk: org.orbylis.Sdk
+command: org.orbylis.Drift
 
 finish-args:
   - --share=ipc
@@ -12,11 +12,11 @@ finish-args:
   - --socket=pulseaudio
   # The music is made by the desktop's model service, over a socket in this directory. No network, no GPU access of
   # its own: the service decides where the model runs.
-  - --filesystem=xdg-run/oculus-models
+  - --filesystem=xdg-run/orbylis-models
   # Installing the music model: the service downloads it, Drift only asks
-  - --talk-name=com.oculusdesktop.Models1
+  - --talk-name=org.orbylis.Models1
   # The media keys and the panel control playback through MPRIS
-  - --own-name=org.mpris.MediaPlayer2.com.oculusdesktop.Drift
+  - --own-name=org.mpris.MediaPlayer2.org.orbylis.Drift
   # Saved tracks
   - --filesystem=xdg-music/Drift:create
   # Whether the computer is on battery

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 // Lets the media keys, the panel and other players' controls see and drive Drift (the MPRIS 2 interfaces).
@@ -100,7 +100,7 @@ public class Drift.MprisPlayer : Object {
         owned get {
             var table = new HashTable<string, Variant> (str_hash, str_equal);
             if (radio.current != null) {
-                table["mpris:trackid"] = new Variant.object_path ("/com/oculusdesktop/Drift/track/%d".printf (tracks));
+                table["mpris:trackid"] = new Variant.object_path ("/org/orbylis/Drift/track/%d".printf (tracks));
                 table["xesam:title"] = radio.current.caption;
                 table["xesam:album"] = radio.current.station_name;
                 table["xesam:artist"] = new string[] { "Drift" };
@@ -152,7 +152,7 @@ public class Drift.MprisPlayer : Object {
 }
 
 public class Drift.Mpris : Object {
-    private const string NAME = "org.mpris.MediaPlayer2.com.oculusdesktop.Drift";
+    private const string NAME = "org.mpris.MediaPlayer2.org.orbylis.Drift";
     private const string PATH = "/org/mpris/MediaPlayer2";
 
     private MprisRoot root;

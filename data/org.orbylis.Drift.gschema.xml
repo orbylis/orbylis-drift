@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="com.oculusdesktop.Drift" path="/com/oculusdesktop/Drift/">
+  <schema id="org.orbylis.Drift" path="/org/orbylis/Drift/">
     <key name="station" type="s">
       <default>"lofi"</default>
       <summary>The station that was playing last</summary>
